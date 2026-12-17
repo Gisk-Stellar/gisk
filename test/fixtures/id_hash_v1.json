@@ -1,0 +1,111 @@
+{
+  "version": 1,
+  "writer": "TestWriteIdHashVectors in zktls-enclaves/shared/policybundle/idhash_test.go; read by the Rust mirror (C52 Task 4)",
+  "note": "hash = hex(SHA-256(\"zktls.idhash.v1\" || lp(prefix) || lp(canonical(trim(raw))))), lp(x) = u32be(len(x)) || x; trim removes ASCII space, tab, CR, LF from both ends; rules: None keeps the value, Lower maps A-Z to a-z, Digits keeps only 0-9. A refusal's reason is 'empty' (the canonical value is empty) or 'prefix' (the prefix fails ^[a-z0-9][a-z0-9-]{0,31}$).",
+  "cases": [
+    {
+      "prefix": "demo",
+      "rule": "None",
+      "raw": "ACC-1A2B3C4D5E6F",
+      "hash": "efb8a778a31fa14f14742b6aa85037c8015e647a7e9a2d38ee509e24d655fde9"
+    },
+    {
+      "prefix": "demo",
+      "rule": "None",
+      "raw": "  ACC-1A2B3C4D5E6F  ",
+      "hash": "efb8a778a31fa14f14742b6aa85037c8015e647a7e9a2d38ee509e24d655fde9"
+    },
+    {
+      "prefix": "wise",
+      "rule": "Digits",
+      "raw": "12345678",
+      "hash": "50b84673fadf26230ce6142a94b23a87738ad4fe21f3c34a2091e63c6f36d184"
+    },
+    {
+      "prefix": "wise",
+      "rule": "Digits",
+      "raw": "P12 345 678",
+      "hash": "50b84673fadf26230ce6142a94b23a87738ad4fe21f3c34a2091e63c6f36d184"
+    },
+    {
+      "prefix": "paypal",
+      "rule": "None",
+      "raw": "ABCDEFGHJK123",
+      "hash": "db356a962aec091d72deabea59f3283487fac7114259d5406b82e28bcdeab197"
+    },
+    {
+      "prefix": "paypal",
+      "rule": "Lower",
+      "raw": "Linh@Example.com",
+      "hash": "b9a494f840e918d010ef1443e669556b1f74382847e8794b7ac65abf7504c9c1"
+    },
+    {
+      "prefix": "wise",
+      "rule": "None",
+      "raw": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "hash": "18fbf76fc78679b35156ed28bf80b57b5aa6c745d544883558704745c1faeef1"
+    },
+    {
+      "prefix": "demo",
+      "rule": "None",
+      "raw": " ACC-1 ",
+      "hash": "9faeef0fc88d0d8c90b71976a2698b547c9169aa0ca37059a14b78dd15684b7b"
+    },
+    {
+      "prefix": "paypal",
+      "rule": "Lower",
+      "raw": "ÉLODIE@Example.com",
+      "hash": "a67cbaf445283b4be8c950bd1984bda6f56889cc8e7f0aa8793467a419aa2de6"
+    },
+    {
+      "prefix": "wise",
+      "rule": "Digits",
+      "raw": "١٢3",
+      "hash": "38bc58be6e250b97b9bf3769a380cf8f95452aeed8b99b738b2fb9e6ea4553c1"
+    },
+    {
+      "prefix": "demo",
+      "rule": "None",
+      "raw": "\u000bX\f",
+      "hash": "5e721fb07c906116d4082c96669ac198c1fc7edfa5461d95eec50ca057a57267"
+    }
+  ],
+  "refusals": [
+    {
+      "prefix": "demo",
+      "rule": "None",
+      "raw": "",
+      "reason": "empty"
+    },
+    {
+      "prefix": "demo",
+      "rule": "None",
+      "raw": "   ",
+      "reason": "empty"
+    },
+    {
+      "prefix": "wise",
+      "rule": "Digits",
+      "raw": "abc",
+      "reason": "empty"
+    },
+    {
+      "prefix": "wise",
+      "rule": "Digits",
+      "raw": "١٢",
+      "reason": "empty"
+    },
+    {
+      "prefix": "Wise",
+      "rule": "None",
+      "raw": "x",
+      "reason": "prefix"
+    },
+    {
+      "prefix": "wise:",
+      "rule": "None",
+      "raw": "x",
+      "reason": "prefix"
+    }
+  ]
+}
