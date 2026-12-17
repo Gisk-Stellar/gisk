@@ -1,0 +1,24 @@
+{
+  "seedHex": "0101010101010101010101010101010101010101010101010101010101010101",
+  "publicKeyHex": "8a88e3dd7409f195fd52db2d3cba5d72ca6709bf1d94121bf3748801b40f6f5c",
+  "receipt": {
+    "version": 1,
+    "networkId": "cee0302d59844d32bdca915c8203dd44b33fbb7edc19051ea37abedf28ecd472",
+    "gateContract": "CABQGAYDAMBQGAYDAMBQGAYDAMBQGAYDAMBQGAYDAMBQGAYDAMBQGCK3",
+    "recipientId": "acme-exchange",
+    "policyId": "kyc-basic",
+    "policyVersion": 1,
+    "result": {
+      "predicate": true
+    },
+    "holder": "GABAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEJXA",
+    "actionDigest": "3333333333333333333333333333333333333333333333333333333333333333",
+    "nonce": "4444444444444444444444444444444444444444444444444444444444444444",
+    "observedAt": 1796644800,
+    "expiresAt": 1796645400,
+    "signerKeyId": 1,
+    "signature": "8c901585c772ec41e9cca5db7f8d87dd1ffacf061e57d618a5d51d7a73c65234a53375406abe8f01cfa4336d8db5cf166a0f009d8eedaf7fe115d898e0c51901"
+  },
+  "messageHex": "89f3edf03862e68d7d7e1932187645e3f7f07f61b3d005aecb0932e29a90107e",
+  "signatureHex": "8c901585c772ec41e9cca5db7f8d87dd1ffacf061e57d618a5d51d7a73c65234a53375406abe8f01cfa4336d8db5cf166a0f009d8eedaf7fe115d898e0c51901"
+}
