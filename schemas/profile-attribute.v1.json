@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "gisk.profile-attribute.v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["profileId", "subjectKind", "name", "status", "version", "valueRef", "provenance", "verifiedAt", "expiresAt"],
+  "properties": {
+    "profileId": { "type": "string", "format": "uuid" },
+    "subjectKind": { "enum": ["person", "company"] },
+    "name": { "$ref": "#/$defs/attributeName" },
+    "status": { "enum": ["verified", "pending", "submitted", "expired", "conflict"] },
+    "version": { "type": "integer", "minimum": 1 },
+    "valueRef": { "type": "string", "pattern": "^vault:[A-Za-z0-9_-]{16,128}$" },
+    "provenance": {
+      "anyOf": [
+        { "type": "null" },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["evidenceId", "provider", "scope", "observedAt"],
+          "properties": {
+            "evidenceId": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+            "provider": { "enum": ["sumsub", "shufti"] },
+            "scope": { "anyOf": [{ "type": "string", "maxLength": 128 }, { "type": "null" }] },
+            "observedAt": { "type": "string", "format": "date-time" }
+          }
+        }
+      ]
+    },
+    "verifiedAt": { "$ref": "#/$defs/dateTimeOrNull" },
+    "expiresAt": { "$ref": "#/$defs/dateTimeOrNull" }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "status": { "const": "verified" } } },
+      "then": { "properties": { "provenance": { "type": "object" }, "verifiedAt": { "type": "string" }, "expiresAt": { "type": "string" } } }
+    },
+    {
+      "if": { "properties": { "status": { "const": "submitted" } } },
+      "then": { "properties": { "provenance": { "type": "null" } } }
+    },
+    {
+      "if": { "properties": { "subjectKind": { "const": "person" } } },
+      "then": { "properties": { "name": { "enum": ["given_name", "family_name", "full_name", "date_of_birth", "nationality", "residence_country", "document_type", "document_country"] } } },
+      "else": { "properties": { "name": { "enum": ["company_name", "registration_number", "incorporation_country"] } } }
+    }
+  ],
+  "$defs": {
+    "dateTimeOrNull": { "anyOf": [{ "type": "string", "format": "date-time" }, { "type": "null" }] },
+    "attributeName": {
+      "enum": ["given_name", "family_name", "full_name", "date_of_birth", "nationality", "residence_country", "document_type", "document_country", "company_name", "registration_number", "incorporation_country"]
+    }
+  }
+}

@@ -1,0 +1,76 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "gisk.source.v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "provider", "environment", "capture", "subject", "check", "attributes", "observedAt"],
+  "properties": {
+    "schema": { "const": "gisk.source.v1" },
+    "provider": { "enum": ["sumsub", "shufti"] },
+    "environment": { "enum": ["sandbox", "production"] },
+    "capture": {
+      "oneOf": [
+        { "type": "object", "additionalProperties": false, "required": ["mode"], "properties": { "mode": { "const": "api" } } },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["mode", "checkId", "checkVersion", "claimDigest"],
+          "properties": {
+            "mode": { "const": "attested" },
+            "checkId": { "type": "string", "pattern": "^[a-z0-9-]{1,64}$" },
+            "checkVersion": { "type": "string", "minLength": 1, "maxLength": 32 },
+            "claimDigest": { "$ref": "#/$defs/hex64" }
+          }
+        }
+      ]
+    },
+    "subject": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "providerIdHash"],
+      "properties": {
+        "kind": { "enum": ["person", "company"] },
+        "providerIdHash": { "$ref": "#/$defs/hex64" }
+      }
+    },
+    "check": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["scope", "providerStatus", "answer", "rejectLabels", "retryAllowed", "reviewedAt", "providerCreatedAt"],
+      "properties": {
+        "scope": { "$ref": "#/$defs/shortStringOrNull" },
+        "providerStatus": { "$ref": "#/$defs/shortStringOrNull" },
+        "answer": { "enum": ["approved", "rejected", "pending", "unknown"] },
+        "rejectLabels": { "type": "array", "maxItems": 64, "items": { "type": "string", "maxLength": 128 } },
+        "retryAllowed": { "anyOf": [{ "type": "boolean" }, { "type": "null" }] },
+        "reviewedAt": { "$ref": "#/$defs/dateTimeOrNull" },
+        "providerCreatedAt": { "$ref": "#/$defs/dateTimeOrNull" }
+      }
+    },
+    "attributes": {
+      "type": "array",
+      "maxItems": 64,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "value", "verified"],
+        "properties": {
+          "name": { "$ref": "#/$defs/attributeName" },
+          "value": { "type": "string", "minLength": 1, "maxLength": 512 },
+          "verified": { "type": "boolean" }
+        }
+      }
+    },
+    "observedAt": { "type": "string", "format": "date-time" }
+  },
+  "if": { "properties": { "check": { "type": "object", "properties": { "answer": { "const": "approved" } } } } },
+  "else": { "properties": { "attributes": { "type": "array", "items": { "type": "object", "properties": { "verified": { "const": false } } } } } },
+  "$defs": {
+    "hex64": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "shortStringOrNull": { "anyOf": [{ "type": "string", "maxLength": 128 }, { "type": "null" }] },
+    "dateTimeOrNull": { "anyOf": [{ "type": "string", "format": "date-time" }, { "type": "null" }] },
+    "attributeName": {
+      "enum": ["given_name", "family_name", "full_name", "date_of_birth", "nationality", "residence_country", "document_type", "document_country", "company_name", "registration_number", "incorporation_country"]
+    }
+  }
+}

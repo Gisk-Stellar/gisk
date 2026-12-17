@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "gisk.disclosure-request.v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["recipientId", "policyId", "policyVersion", "challenge", "holder", "ask", "expiresAt"],
+  "properties": {
+    "recipientId": { "$ref": "#/$defs/slug" },
+    "policyId": { "$ref": "#/$defs/slug" },
+    "policyVersion": { "type": "integer", "minimum": 1, "maximum": 4294967295 },
+    "challenge": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "holder": { "type": "string", "pattern": "^G[A-Z2-7]{55}$" },
+    "ask": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["fields"],
+          "properties": {
+            "fields": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "$ref": "#/$defs/attributeName" } }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["predicate"],
+          "properties": {
+            "predicate": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["kind", "years"],
+              "properties": {
+                "kind": { "const": "age_at_least" },
+                "years": { "type": "integer", "minimum": 13, "maximum": 125 }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "expiresAt": { "type": "string", "format": "date-time" }
+  },
+  "$defs": {
+    "slug": { "type": "string", "pattern": "^[a-z0-9-]{1,64}$" },
+    "attributeName": {
+      "enum": ["given_name", "family_name", "full_name", "date_of_birth", "nationality", "residence_country", "document_type", "document_country", "company_name", "registration_number", "incorporation_country"]
+    }
+  }
+}
