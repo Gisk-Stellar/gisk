@@ -1,0 +1,50 @@
+{
+  "provider": "sumsub",
+  "subject": { "idPath": "id", "kindPath": "type", "kindMap": { "individual": "person", "company": "company" }, "defaultKind": "person" },
+  "check": {
+    "scopePath": "review.levelName",
+    "statusPath": "review.reviewStatus",
+    "completedStatuses": ["completed"],
+    "answerPath": "review.reviewResult.reviewAnswer",
+    "answerMap": { "GREEN": "approved", "RED": "rejected" },
+    "rejectLabelsPath": "review.reviewResult.rejectLabels",
+    "retryPath": "review.reviewResult.reviewRejectType",
+    "retryValue": "RETRY",
+    "reviewedAtPath": "review.reviewDate",
+    "createdAtPath": "createdAt"
+  },
+  "attributes": [
+    { "name": "given_name", "path": "info.firstName", "subject": "person", "verifiedWhenApproved": true },
+    { "name": "family_name", "path": "info.lastName", "subject": "person", "verifiedWhenApproved": true },
+    { "name": "date_of_birth", "path": "info.dob", "subject": "person", "verifiedWhenApproved": true },
+    { "name": "nationality", "path": "info.nationality", "subject": "person", "verifiedWhenApproved": true },
+    { "name": "residence_country", "path": "info.country", "subject": "person", "verifiedWhenApproved": false },
+    { "name": "document_type", "path": "info.idDocs[0].idDocType", "subject": "person", "verifiedWhenApproved": true },
+    { "name": "document_country", "path": "info.idDocs[0].country", "subject": "person", "verifiedWhenApproved": true },
+    { "name": "company_name", "path": "info.companyInfo.companyName", "subject": "company", "verifiedWhenApproved": true },
+    { "name": "registration_number", "path": "info.companyInfo.registrationNumber", "subject": "company", "verifiedWhenApproved": true },
+    { "name": "incorporation_country", "path": "info.companyInfo.country", "subject": "company", "verifiedWhenApproved": true }
+  ],
+  "unsupported": [
+    { "name": "full_name", "reason": "Sumsub returns firstName/middleName/lastName separately; Gisk does not compose a verified full name from parts" }
+  ],
+  "keepPaths": [
+    "type",
+    "createdAt",
+    "levelName",
+    "lang",
+    "applicantPlatform",
+    "info.country",
+    "info.nationality",
+    "info.idDocs[*].idDocType",
+    "info.idDocs[*].country",
+    "info.companyInfo.country",
+    "review.levelName",
+    "review.reviewStatus",
+    "review.createDate",
+    "review.reviewDate",
+    "review.reviewResult.reviewAnswer",
+    "review.reviewResult.rejectLabels[*]",
+    "review.reviewResult.reviewRejectType"
+  ]
+}

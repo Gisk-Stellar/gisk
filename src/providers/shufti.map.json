@@ -1,0 +1,58 @@
+{
+  "provider": "shufti",
+  "subject": { "idPath": "reference", "kindPath": null, "kindMap": {}, "defaultKind": "person" },
+  "check": {
+    "scopePath": "verification_result",
+    "statusPath": "event",
+    "completedStatuses": ["verification.accepted", "verification.declined"],
+    "answerPath": "event",
+    "answerMap": {
+      "verification.accepted": "approved",
+      "verification.declined": "rejected",
+      "request.pending": "pending",
+      "request.received": "pending",
+      "review.pending": "pending"
+    },
+    "rejectLabelsPath": "declined_codes",
+    "retryPath": null,
+    "retryValue": null,
+    "reviewedAtPath": null,
+    "createdAtPath": null
+  },
+  "attributes": [
+    { "name": "given_name", "path": "verification_data.document.name.first_name", "subject": "person", "verifiedWhenApproved": true, "resultPath": "verification_result.document.name" },
+    { "name": "family_name", "path": "verification_data.document.name.last_name", "subject": "person", "verifiedWhenApproved": true, "resultPath": "verification_result.document.name" },
+    { "name": "date_of_birth", "path": "verification_data.document.dob", "subject": "person", "verifiedWhenApproved": true, "resultPath": "verification_result.document.dob" },
+    { "name": "document_type", "path": "verification_data.document.selected_type[0]", "subject": "person", "verifiedWhenApproved": true, "resultPath": "verification_result.document.selected_type" }
+  ],
+  "unsupported": [
+    { "name": "full_name", "reason": "Shufti returns first/middle/last name parts; full_name is only returned when the request sends it, unconfirmed for the status endpoint" },
+    { "name": "nationality", "reason": "Not in the documented status response for the document service; may appear under additional_data, unconfirmed until a live response" },
+    { "name": "residence_country", "reason": "Top-level country echoes the merchant's request value, not a verified field" },
+    { "name": "document_country", "reason": "Issuing country path is not documented for the status response; confirm from a live response" },
+    { "name": "company_name", "reason": "Shufti KYB is a separate service (verification_data.kyb) outside the SOW 1 Shufti scope" },
+    { "name": "registration_number", "reason": "Shufti KYB is a separate service (verification_data.kyb) outside the SOW 1 Shufti scope" },
+    { "name": "incorporation_country", "reason": "Shufti KYB is a separate service (verification_data.kyb) outside the SOW 1 Shufti scope" }
+  ],
+  "keepPaths": [
+    "event",
+    "country",
+    "declined_codes[*]",
+    "verification_result.face",
+    "verification_result.document.document",
+    "verification_result.document.document_visibility",
+    "verification_result.document.document_must_not_be_expired",
+    "verification_result.document.document_proof",
+    "verification_result.document.selected_type",
+    "verification_result.document.name",
+    "verification_result.document.dob",
+    "verification_result.document.document_number",
+    "verification_result.document.issue_date",
+    "verification_result.document.expiry_date",
+    "verification_result.document.gender",
+    "verification_data.document.selected_type[*]",
+    "verification_data.document.supported_types[*]",
+    "error.key",
+    "error.service"
+  ]
+}
