@@ -1,0 +1,11 @@
+{
+  "reference": "gisk-day1-noauth",
+  "event": "request.unauthorized",
+  "error": {
+    "service": "",
+    "key": "",
+    "message": "Authorization keys are invalid/missing."
+  },
+  "email": null,
+  "country": null
+}

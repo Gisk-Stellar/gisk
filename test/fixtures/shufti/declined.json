@@ -1,0 +1,75 @@
+{
+  "reference": "gisk-shufti-0002",
+  "event": "verification.declined",
+  "country": "GB",
+  "proofs": {
+    "document": {
+      "proof": "https://ns.shuftipro.example.test/api/pea/0a1b2c"
+    },
+    "access_token": "proof-access-token-0a1b2c"
+  },
+  "verification_result": {
+    "face": 1,
+    "document": {
+      "document": 0,
+      "document_visibility": 1,
+      "document_must_not_be_expired": 1,
+      "document_proof": 1,
+      "selected_type": 1,
+      "name": 1,
+      "dob": 1,
+      "document_number": 1,
+      "issue_date": 1,
+      "expiry_date": 1,
+      "gender": null
+    }
+  },
+  "verification_data": {
+    "document": {
+      "name": {
+        "first_name": "Zoë",
+        "middle_name": "Quinn",
+        "last_name": "Testperson"
+      },
+      "dob": "1984-07-12",
+      "document_number": "PX1234567",
+      "issue_date": "2021-05-01",
+      "expiry_date": "2031-05-01",
+      "selected_type": [
+        "passport"
+      ],
+      "supported_types": [
+        "passport",
+        "id_card"
+      ],
+      "gender": "F"
+    }
+  },
+  "info": {
+    "agent": {
+      "is_desktop": true,
+      "browser_name": "Chrome",
+      "platform_name": "macOS",
+      "device_name": "Macintosh"
+    },
+    "geolocation": {
+      "host": "host.example.test",
+      "ip": "203.0.113.7",
+      "country_code": "GB",
+      "city": "Testtown"
+    }
+  },
+  "declined_reason": "Document originality could not be verified for Zoë Testperson",
+  "declined_codes": [
+    "SPDR07",
+    "SPDR23"
+  ],
+  "services_declined_codes": {
+    "document": [
+      "SPDR07"
+    ],
+    "face": [
+      "SPDR23"
+    ]
+  }
+}
