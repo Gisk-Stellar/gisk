@@ -1,0 +1,197 @@
+{
+  "note": "Synthetic identity (Zoë Testperson) and keys generated in-process for this run. Regenerate with: node scripts/demo.ts",
+  "generatedAt": "2026-12-14T06:24:00.452Z",
+  "network": "Test SDF Network ; September 2015",
+  "holder": "GARGR22IAEPC4WNTB6BW3M2WMRHWNLGZRWONYDMGLUK376VD35RVG3CH",
+  "giskSignerPublicKeyHex": "e1127e384aec13ae944219e039188606dbbbaeb3030a505d59678469a1b6892a",
+  "sameFactTwoChallenges": [
+    {
+      "request": {
+        "recipientId": "acme-exchange",
+        "policyId": "kyc-basic",
+        "policyVersion": 1,
+        "holder": "GARGR22IAEPC4WNTB6BW3M2WMRHWNLGZRWONYDMGLUK376VD35RVG3CH",
+        "ask": {
+          "fields": [
+            "given_name"
+          ]
+        },
+        "challenge": "e8f94772f4b7fcac88d402cabbcc51bc5803645b4d51916c6bd0ebc97ba34041",
+        "expiresAt": "2026-12-14T06:29:00.452Z"
+      },
+      "disclosure": {
+        "receipt": {
+          "version": 1,
+          "networkId": "cee0302d59844d32bdca915c8203dd44b33fbb7edc19051ea37abedf28ecd472",
+          "gateContract": "CABQGAYDAMBQGAYDAMBQGAYDAMBQGAYDAMBQGAYDAMBQGAYDAMBQGCK3",
+          "recipientId": "acme-exchange",
+          "policyId": "kyc-basic",
+          "policyVersion": 1,
+          "result": {
+            "disclosureDigest": "d50d47df4ec6ee37fef51362fbe225aff0ad01f342a389cf83460d015a3d4677"
+          },
+          "holder": "GARGR22IAEPC4WNTB6BW3M2WMRHWNLGZRWONYDMGLUK376VD35RVG3CH",
+          "actionDigest": "74a9d7166d4971570d9b03d6852f6d1d0bba4d136e1c7179c85a6569d49a792f",
+          "nonce": "68d2164f8c800720a7b73be302c24fbd7284f78f6c0cfd35aa3e02e7754f0eec",
+          "observedAt": 1797229440,
+          "expiresAt": 1797229740,
+          "signerKeyId": 1,
+          "signature": "6dc5feff6506c92ea9b0e8ec6a0016a8e9361c1a9d4d68cb0bce803e8003f9b926f3ad11df7d64c9f43089c8ac7f41ccf7b43bf8b1ee6b558e2ffd8af4943f01"
+        },
+        "fields": {
+          "given_name": "Zoë"
+        },
+        "salt": "c74084492c957bfc91e3466a16001478a73b61b671687edaa9d3883afbd508c2"
+      },
+      "sdkVerify": {
+        "ok": true,
+        "fields": {
+          "given_name": "Zoë"
+        }
+      }
+    },
+    {
+      "request": {
+        "recipientId": "beta-lender",
+        "policyId": "kyc-basic",
+        "policyVersion": 1,
+        "holder": "GARGR22IAEPC4WNTB6BW3M2WMRHWNLGZRWONYDMGLUK376VD35RVG3CH",
+        "ask": {
+          "fields": [
+            "given_name"
+          ]
+        },
+        "challenge": "4cf3181908b59c4778efe4f9445787e951395271d7aa3aa2e1c4fb211611555c",
+        "expiresAt": "2026-12-14T06:29:00.452Z"
+      },
+      "disclosure": {
+        "receipt": {
+          "version": 1,
+          "networkId": "cee0302d59844d32bdca915c8203dd44b33fbb7edc19051ea37abedf28ecd472",
+          "gateContract": "CAAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQC526",
+          "recipientId": "beta-lender",
+          "policyId": "kyc-basic",
+          "policyVersion": 1,
+          "result": {
+            "disclosureDigest": "e7d9879aaf6c6c5765885446e9f9ad424e01111c5c72d137cf9c2a5b99d0b7b8"
+          },
+          "holder": "GARGR22IAEPC4WNTB6BW3M2WMRHWNLGZRWONYDMGLUK376VD35RVG3CH",
+          "actionDigest": "7230a7d5e3a7e4990a9633263baac10b0d9bfa3dc770631a6980ba25f0e4c779",
+          "nonce": "3977ed164887903518f7573497713167497a61fc34fe28884bc428c0a85c8ec2",
+          "observedAt": 1797229440,
+          "expiresAt": 1797229740,
+          "signerKeyId": 1,
+          "signature": "3298c325af3e8b90968ca1bfe506d137bd8a7d4bb0f927025dc24f2055a5c3a76e3a214fb489a60fef316aceaf2910fa605b9fff2d36258f99c8f89b1bf97c07"
+        },
+        "fields": {
+          "given_name": "Zoë"
+        },
+        "salt": "d12e448fe2f8bed43a696935158c37b9030f3237e92e636e9ceceaf054e4db99"
+      },
+      "sdkVerify": {
+        "ok": true,
+        "fields": {
+          "given_name": "Zoë"
+        }
+      }
+    }
+  ],
+  "ageProof": {
+    "request": {
+      "recipientId": "acme-exchange",
+      "policyId": "kyc-basic",
+      "policyVersion": 1,
+      "holder": "GARGR22IAEPC4WNTB6BW3M2WMRHWNLGZRWONYDMGLUK376VD35RVG3CH",
+      "ask": {
+        "predicate": {
+          "kind": "age_at_least",
+          "years": 18
+        }
+      },
+      "challenge": "e72015f9b1a7bdac9484e95f9dc51e93e86a4f8e7f2d39d020cd6041c84fc480",
+      "expiresAt": "2026-12-14T06:29:00.452Z"
+    },
+    "disclosure": {
+      "receipt": {
+        "version": 1,
+        "networkId": "cee0302d59844d32bdca915c8203dd44b33fbb7edc19051ea37abedf28ecd472",
+        "gateContract": "CABQGAYDAMBQGAYDAMBQGAYDAMBQGAYDAMBQGAYDAMBQGAYDAMBQGCK3",
+        "recipientId": "acme-exchange",
+        "policyId": "kyc-basic",
+        "policyVersion": 1,
+        "result": {
+          "predicate": true
+        },
+        "holder": "GARGR22IAEPC4WNTB6BW3M2WMRHWNLGZRWONYDMGLUK376VD35RVG3CH",
+        "actionDigest": "e5e1335b921f7a1f363e9e886490f663e66601d02d4f0104ff46b6ce51c0eb38",
+        "nonce": "1537292817e14147c18f41a75606457e54dfe2b1fff5f9af09ec88332a0ddc42",
+        "observedAt": 1797229440,
+        "expiresAt": 1797229740,
+        "signerKeyId": 1,
+        "signature": "e5d7877a42ee509bc20551b3f377648f47bcf0acc9fbae526cb6180aa2a9a5ad7a447a3d6eda4737c0bd2584e0376ae5dc92d48415bfe976cc98aa5de51c7707"
+      }
+    },
+    "sdkVerify": {
+      "ok": true,
+      "predicate": true
+    }
+  },
+  "rejections": [
+    {
+      "case": "unapproved field: consent for [given_name] replayed on a request for [given_name, date_of_birth]",
+      "result": {
+        "ok": false,
+        "reason": "bad_consent"
+      }
+    },
+    {
+      "case": "wrong subject: request names another Stellar account",
+      "result": {
+        "ok": false,
+        "reason": "wrong_subject"
+      }
+    },
+    {
+      "case": "consent signed by someone other than the holder",
+      "result": {
+        "ok": false,
+        "reason": "bad_consent"
+      }
+    },
+    {
+      "case": "user-submitted field is never verified",
+      "result": {
+        "ok": false,
+        "reason": "not_verified"
+      }
+    },
+    {
+      "case": "recipient SDK: disclosed value altered in transit",
+      "result": {
+        "ok": false,
+        "reason": "altered"
+      }
+    },
+    {
+      "case": "recipient SDK: disclosure presented against a different request (fresh challenge, same recipient)",
+      "result": {
+        "ok": false,
+        "reason": "wrong_request"
+      }
+    },
+    {
+      "case": "recipient SDK: disclosure for one recipient presented to another",
+      "result": {
+        "ok": false,
+        "reason": "wrong_recipient"
+      }
+    },
+    {
+      "case": "recipient SDK: same receipt presented twice",
+      "result": {
+        "ok": false,
+        "reason": "replayed"
+      }
+    }
+  ]
+}

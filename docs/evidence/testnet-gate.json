@@ -1,0 +1,158 @@
+{
+  "network": "Test SDF Network ; September 2015",
+  "rpc": "https://soroban-testnet.stellar.org",
+  "contractId": "CBY2JTHYDRO7EZXJJTCWDDPYX76OS4VHFAMQRL2ZPZTWTQVNMCWDGRTH",
+  "contractLink": "https://stellar.expert/explorer/testnet/contract/CBY2JTHYDRO7EZXJJTCWDDPYX76OS4VHFAMQRL2ZPZTWTQVNMCWDGRTH",
+  "wasmHash": "9a8ca6e40f8be84e5c83a940d4d3886566dcbe7262ee79b909cc8ff69ca1f09a",
+  "constructorArgs": {
+    "signerKeyId": 1,
+    "recipientId": "acme-exchange",
+    "policyId": "kyc-basic",
+    "policyVersion": 1,
+    "signer": "3b8f75b13a54fc64887cf6f4742e26509e30204b672f89ba82a9e635972a950b"
+  },
+  "accounts": {
+    "deployer": "GBI7YK5BYIBCN44XKK7AEEMIRATQC2LDKGLDWQOVRXKNSVQHTFN5HUY7",
+    "holder": "GCHUB2OXNBK3SFDPE6O4MND5UWIEBVT63RPZGWAXY6RFLJRKBXQZ7ZG2",
+    "other": "GAWQQWJP5CFIBMDDDM4OQFCVW6EPYOA32ZJEIX3PZDMOSIRO6IFTTMCT"
+  },
+  "upload": {
+    "tx": "d4875bcb1e69ad25141680399fe84e285b6d2d3d8b934c0742be5125d5cd0b85",
+    "ledger": 6244557,
+    "link": "https://stellar.expert/explorer/testnet/tx/d4875bcb1e69ad25141680399fe84e285b6d2d3d8b934c0742be5125d5cd0b85"
+  },
+  "deploy": {
+    "tx": "9f6d19956a2a1ef47c577c8c7bbfbd0fd8d2da35e65d5f877730a4f7d74faf82",
+    "ledger": 6244558,
+    "link": "https://stellar.expert/explorer/testnet/tx/9f6d19956a2a1ef47c577c8c7bbfbd0fd8d2da35e65d5f877730a4f7d74faf82"
+  },
+  "extendTtl": {
+    "tx": "bbd15ff059a1827f3b11f9eeaa3108211153422178db94d53c027147bfeb634c",
+    "ledger": 6244559,
+    "link": "https://stellar.expert/explorer/testnet/tx/bbd15ff059a1827f3b11f9eeaa3108211153422178db94d53c027147bfeb634c",
+    "liveUntilLedger": {
+      "instance": 9354958,
+      "code": 9354958
+    }
+  },
+  "cases": [
+    {
+      "case": "valid",
+      "expected": {
+        "status": "SUCCESS",
+        "returned": [
+          "Predicate",
+          true
+        ]
+      },
+      "actual": {
+        "status": "SUCCESS",
+        "returned": [
+          "Predicate",
+          true
+        ]
+      },
+      "pass": true,
+      "tx": "44b18b07f48d4cb926c94b51b90b87175988a7d6a438ed9b771c7096941cb3c3",
+      "ledger": 6244560,
+      "link": "https://stellar.expert/explorer/testnet/tx/44b18b07f48d4cb926c94b51b90b87175988a7d6a438ed9b771c7096941cb3c3",
+      "simulationError": null
+    },
+    {
+      "case": "replayed: the same receipt again",
+      "expected": {
+        "status": "FAILED",
+        "diagnostic": {
+          "error": {
+            "contract": 10
+          }
+        }
+      },
+      "actual": {
+        "status": "FAILED",
+        "diagnostic": {
+          "error": {
+            "contract": 10
+          }
+        }
+      },
+      "pass": true,
+      "tx": "a4af730f317e625408263ffdf5ad247aad1367f36813b89b54c093e5ba953e63",
+      "ledger": 6244561,
+      "link": "https://stellar.expert/explorer/testnet/tx/a4af730f317e625408263ffdf5ad247aad1367f36813b89b54c093e5ba953e63",
+      "simulationError": "HostError: Error(Contract, #10)"
+    },
+    {
+      "case": "altered: expires_at changed after signing",
+      "expected": {
+        "status": "FAILED",
+        "diagnostic": {
+          "error": {
+            "crypto": "invalid_input"
+          }
+        }
+      },
+      "actual": {
+        "status": "FAILED",
+        "diagnostic": {
+          "error": {
+            "crypto": "invalid_input"
+          }
+        }
+      },
+      "pass": true,
+      "tx": "117ef9bb77958bacc67408b39204d7595af0edadfb5e10433e1d3b9e1a420408",
+      "ledger": 6244562,
+      "link": "https://stellar.expert/explorer/testnet/tx/117ef9bb77958bacc67408b39204d7595af0edadfb5e10433e1d3b9e1a420408",
+      "simulationError": "HostError: Error(Crypto, InvalidInput)"
+    },
+    {
+      "case": "expired",
+      "expected": {
+        "status": "FAILED",
+        "diagnostic": {
+          "error": {
+            "contract": 7
+          }
+        }
+      },
+      "actual": {
+        "status": "FAILED",
+        "diagnostic": {
+          "error": {
+            "contract": 7
+          }
+        }
+      },
+      "pass": true,
+      "tx": "ef7bb233c0fb735a3998ffa773e7a2743f64859b350388c8a5e7bf5d4d83b6af",
+      "ledger": 6244563,
+      "link": "https://stellar.expert/explorer/testnet/tx/ef7bb233c0fb735a3998ffa773e7a2743f64859b350388c8a5e7bf5d4d83b6af",
+      "simulationError": "HostError: Error(Contract, #7)"
+    },
+    {
+      "case": "wrong holder: receipt for holder, sent by other",
+      "expected": {
+        "status": "FAILED",
+        "diagnostic": {
+          "error": {
+            "contract": 8
+          }
+        }
+      },
+      "actual": {
+        "status": "FAILED",
+        "diagnostic": {
+          "error": {
+            "contract": 8
+          }
+        }
+      },
+      "pass": true,
+      "tx": "853bf672bf9142753dae7ad4cd373a51a90f63a33737d6dedc5fc6817aea5b01",
+      "ledger": 6244564,
+      "link": "https://stellar.expert/explorer/testnet/tx/853bf672bf9142753dae7ad4cd373a51a90f63a33737d6dedc5fc6817aea5b01",
+      "simulationError": "HostError: Error(Contract, #8)"
+    }
+  ]
+}
