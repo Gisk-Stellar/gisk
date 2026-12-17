@@ -1,0 +1,11 @@
+node_modules
+.env.local
+.local/
+contracts/gate/target/
+contracts/gate/test_snapshots/
+
+TASKS.md
+docs/*.docx
+docs/superpowers/
+docs/*_Approach.md
+docs/*_Research.md
